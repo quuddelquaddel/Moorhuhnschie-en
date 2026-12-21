@@ -55,7 +55,8 @@ clock=pygame.time.Clock()
 running=True
 cred=Credits(bildschirm,                    #hier wird auf die Klasse zugegriffen: Es wird ein Bildschirm erzeugt mitsamt dessen NACHRICHT (s.o.)
              NACHRICHT)
-
+mixer.music.load("Abspannmusik.wav")        #hier wird die Abspannmusik geladen
+mixer.music.play(1)                         #Musik wird genau 1x gespielt
 while running:                              #diese Schleife ist immer wahr, weil running auf TRUE gesetzt wurde (s.o.) => Endlosschleife
     screen.fill((0,0,0))                    #Hintergrundfarbe (0,0,0) ist schwarz
     cred.update()                           #hier wird dafür gesorgt, daß der Text runterscrollt
@@ -64,5 +65,6 @@ while running:                              #diese Schleife ist immer wahr, weil
     clock.tick(60)                          #hier ist die Geschwindigkeit des scrollenden Textes
     for event in pygame.event.get():
         if event.type==pygame.QUIT:         #wenn der scrollende Text vorbei ist
+            mixer.music.stop()              #eigentlich insofern überflüssig, als dass die Musik ohnehin nur 1x gespielt wird
             running=False                   #das Programm läuft nicht mehr
             pygame.quit()                   #alles ist beendet
