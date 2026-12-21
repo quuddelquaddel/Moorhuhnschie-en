@@ -284,3 +284,4 @@ else:                                               #das ist der Fall, daß alle
     print("Sie haben kein einziges Moorhuhn abgeschossen!" )
 
 from Kino import*
+from Endlosschleife import*
